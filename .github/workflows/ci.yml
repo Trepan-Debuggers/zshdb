@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: zsh ${{ matrix.zsh }}
+    runs-on: ubuntu-latest
+    container: zshusers/zsh:${{ matrix.zsh }}
+    # zsh's development branch may break things unrelated to zshdb
+    continue-on-error: ${{ matrix.zsh == 'master' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        zsh: ['5.9', '5.8', 'master']
+
+    steps:
+      - name: Install build dependencies
+        run: |
+          # The zshusers/zsh images are based on Debian 10 (buster), which is only available from the archive
+          echo "deb http://archive.debian.org/debian buster main" > /etc/apt/sources.list
+          apt-get update
+          apt-get install -y --no-install-recommends autoconf automake make perl
+
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: zsh ./autogen.sh
+
+      - name: Run tests
+        run: make check
+
+      - name: Upload test logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-logs-zsh-${{ matrix.zsh }}
+          path: test/**/*.log
