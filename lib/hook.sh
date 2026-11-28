@@ -95,7 +95,8 @@ function _Dbg_trap_handler {
     typeset -a split_result; _Dbg_split "$file_line" ':'
     filename=${split_result[0]}
     _Dbg_lineno=${split_result[1]}
-    full_filename=$(_Dbg_is_file $filename)
+    # quoted, the filename may contain blanks and shwordsplit is set
+    full_filename=$(_Dbg_is_file "$filename")
     if [[ -r $full_filename ]] ; then
 	_Dbg_file2canonic[$filename]="$full_filename"
     fi
