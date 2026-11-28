@@ -143,6 +143,10 @@ function _Dbg_linespec_setup {
     fi
 
     filename=${word[2]}
+    # A client like BashSupport Pro sends a blank of the filename as \\040, because the command is split at blanks.
+    # vared keeps both backslashes, read without -r only one of them.
+    filename=${filename//\\\\040/ }
+    filename=${filename//\\040/ }
     typeset -i is_function=${word[1]}
     line_number=${word[0]}
     full_filename=$filename
