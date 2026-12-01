@@ -20,7 +20,7 @@ Description
 *zshdb* is a *zsh* script to which arranges for another *zsh* script
 to be debugged.
 
-The debugger has a similar command interface as gdb_.
+The debugger has a command interface similar to gdb's.
 
 If your zsh script needs to be passed options, add ``--`` before the
 script name. That will tell *zshdb* not to try to process any further
@@ -39,19 +39,19 @@ of 100.
 Sets to output additional stack and status information which allows
 front-ends such as Emacs to track what's going on without polling.
 
-This is needed in for regression testing. Using this
+This is needed for regression testing. Using this
 option is equivalent to issuing:
 
 ::
 
     set annotate LEVEL
 
-inside the debugger. See :ref:`set annotate <set_annotate>` for more information on that command
+inside the debugger. See:ref:`set annotate <set_annotate>` for more information on that command
 
 :-B | --basename:
 
-In places where a filename appears in debugger output give just the
-basename only. This is needed in for regression testing. Using this
+In places where a filename appears in debugger output, give just the
+basename only. This is needed for regression testing. Using this
 option is equivalent to issuing:
 
 ::
@@ -63,14 +63,14 @@ inside the debugger. See :ref:`set basename <set_basename>` for more information
 
 :-n | --nx | --no-init:
 
-Normally the debugger will read debugger commands in `~/.zshdbinit` if
-that file exists before accepting user interaction.  `.zshdbinit` is
+Normally the debugger will read debugger commands in `~/.zshdbrc` if
+that file exists before accepting user interaction.  `.zshdbrc` is
 analogous to GNU gdb's `.gdbinit`: a user might want to create such a
 debugger profile to add various user-specific customizations.
 
-Using the `-n` option this initialization file will not be read. This
+Using the `-n` option, this initialization file will not be read. This
 is useful in regression testing or in tracking down a problem with
-one's `.zshdbinit` profile.
+one's `.zshdbrc` profile.
 
 
 :-c | --command *command-string*:
@@ -89,16 +89,16 @@ changeable copyright date in the regression-test matching.
 :-x | --eval-command *debugger-cmdfile*:
 
 Run the debugger commands *debugger-cmdfile* before accepting user
-input.  These commands are read however after any `.zshdbinit`
-commands. Again this is useful running regression-testing debug
+input.  These commands are read however after any `.zshdbrc`
+commands. Again this is useful when running regression-testing debug
 scripts.
 
 
 :-L | --library *debugger-library*:
 
-The debugger needs to source or include a number of functions and
-these reside in a library. If this option is not given the default
-location of library is relative to the installed zshdb script:
+The debugger needs to source or include several functions, and
+these reside in a library. If this option is not given, the default
+location of the library is relative to the installed zshdb script:
 `../lib/zshdb`.
 
 
@@ -106,7 +106,7 @@ location of library is relative to the installed zshdb script:
 :-T | --tempdir *temporary-file-directory*:
 
 The debugger needs to make use of some temporary filesystem storage to
-save persistent information across a subshell return or in order to
+save persistent information across a subshell return or to
 evaluate an expression. The default directory is `/tmp` but you can
 use this option to set the directory where debugger temporary files
 will be created.
@@ -116,7 +116,7 @@ will be created.
 
 Debugger output usually goes to a terminal rather than stdout or stdin
 which the debugged program may use. Determination of the tty or
-pseudo-tty is normally done automatically. However if you want to
+pseudo-tty is normally done automatically. However, if you want to
 control where the debugger output goes, use this option.
 
 
@@ -140,7 +140,7 @@ The `zshdb` script option assumes a version of zsh with debugging
 support, zsh 4.3.6-dev-2 or later.
 
 The debugger slows things down a little because the debugger has to
-intercept every statement and check to see if some action is to be taken.
+intercept every statement and check whether some action is needed.
 
 See also
 ---------
@@ -156,7 +156,7 @@ The current version is maintained (or not) by Rocky Bernstein.
 Copyright
 ---------
 
-Copyright (C) 2009, 2017, 2019, 2023 Rocky Bernstein
+Copyright (C) 2009, 2017, 2019, 2023, 2026 Rocky Bernstein
 This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
 the Free Software Foundation; either version 2 of the License, or
