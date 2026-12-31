@@ -22,13 +22,66 @@ functrace_no_source() {
   second_fn
 }
 
-typeset -fuz is-at-least  # Same as "functions -u -z" but better documented.
-if ! is-at-least 5.4.1 ; then
-    print "zsh needs version 5.4.1 or greater"
-    exit 20
-else
-    print $(zsh --version) is recent enough.
+
+ensure_is_at_least() {
+  local dir file
+  for dir in $fpath; do
+    file="$dir/is-at-least"
+    if [[ -f "$file" && -r "$file" ]]; then
+      autoload -Uz is-at-least
+      return 0
+    fi
+  done
+
+  # Search common zsh function directories (including Misc/ and versioned subdirs)
+  local -a candidates
+  candidates=(
+    /usr/share/zsh/"$ZSH_VERSION"/functions/**/is-at-least(N)
+    /usr/share/zsh/functions/**/is-at-least(N)
+    /usr/local/share/zsh/"$ZSH_VERSION"/functions/**/is-at-least(N)
+    /usr/local/share/zsh/functions/**/is-at-least(N)
+    /opt/homebrew/share/zsh/functions/**/is-at-least(N)
+  )
+
+  if (( ${#candidates} > 0 )); then
+    dir=${candidates[1]:h}
+    fpath=("$dir" $fpath)
+    autoload -Uz is-at-least
+    return 0
+  fi
+
+  return 1
+}
+
+
+zsh_version_at_least() {
+  local ver=${1%%-*}
+  local -a cur req
+  cur=(${(s:.:)${ZSH_VERSION%%-*}})
+  req=(${(s:.:)ver})
+  local i max=$(( ${#cur} > ${#req} ? ${#cur} : ${#req} ))
+  for (( i = 1; i <= max; i++ )); do
+    local c=${cur[i]:-0} r=${req[i]:-0}
+    (( c > r )) && return 0
+    (( c < r )) && return 1
+  done
+  return 0
+}
+
+zsh_meets_min_version() {
+  local req=$1
+  if ensure_is_at_least && is-at-least "$req" 2>/dev/null; then
+    return 0
+  fi
+  zsh_version_at_least "$req"
+}
+
+if ! zsh_meets_min_version 5.8; then
+  print -u2 "zsh needs version 5.8 or greater"
+  exit 20
 fi
+print "$(zsh --version) is recent enough."
+
 
 functrace_no_source
 
@@ -42,7 +95,7 @@ function get_processor {
         ZSH_PROCESSOR=${cmd[0]}
     else
         # Solaris doesn't have "h" on ps
-	cmd=( $(COLUMNS=3000 ps -o args -p $$ | tail -1) ) 2>/dev/null
+        cmd=( $(COLUMNS=3000 ps -o args -p $$ | tail -1) ) 2>/dev/null
         ZSH_PROCESSOR=${cmd[0]}
     fi
 }
@@ -59,6 +112,6 @@ fi
 }
 
 # trap-bug1.sh is supposed to exit 0. So if
-# you get here no dice.
-print "Internal test error you. You shouldn't be seing this."
+# you get here, no dice.
+print "Internal test error you. You shouldn't be seeing this."
 exit 40

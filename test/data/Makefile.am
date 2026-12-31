@@ -28,7 +28,7 @@ check_DATA = \
 	enable.cmd         \
 	enable.right       \
 	examine.right      \
-	examine-5.4.1.right \
+	examine-5.8.right  \
 	examine.cmd        \
 	export-5.4.1.right \
 	export.right       \

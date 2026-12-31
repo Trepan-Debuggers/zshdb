@@ -1,3 +1,8 @@
+Version 1.1.5
+--------------
+
+Bump min zsh version to 5.9
+
 Version 1.1.3 2024-03-21 Late Ron Frankel
 -----------------------------------------
 
